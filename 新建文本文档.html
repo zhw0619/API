@@ -1,0 +1,378 @@
+```html
+!doctype html
+html lang=zh-CN
+head
+  meta charset=UTF-8 
+  meta name=viewport content=width=device-width, initial-scale=1.0 
+  title招投标数据API平台  秒级获取全国标讯title
+  meta name=description content=覆盖90%招投标平台，提供API  SDK  H5  定制化服务，助力企业快速构建招投标数据能力。 
+  style
+    root{
+      --bg#f5f8ff;
+      --card#ffffff;
+      --text#0f172a;
+      --muted#475569;
+      --primary#2563eb;
+      --primary-dark#1d4ed8;
+      --line#e2e8f0;
+      --success#16a34a;
+      --shadow0 10px 30px rgba(37,99,235,.08);
+      --radius16px;
+      --max1200px;
+    }
+    {box-sizingborder-box}
+    html,body{margin0;padding0;font-family-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,PingFang SC,Hiragino Sans GB,Microsoft YaHei,Arial,sans-serif;colorvar(--text);backgroundvar(--bg);line-height1.6}
+    a{text-decorationnone;colorinherit}
+    .container{max-widthvar(--max);margin0 auto;padding0 20px}
+    .btn{
+      displayinline-flex;align-itemscenter;justify-contentcenter;
+      padding12px 20px;border-radius10px;font-weight600;
+      border1px solid transparent;cursorpointer;transition.2s;
+      white-spacenowrap;
+    }
+    .btn-primary{backgroundvar(--primary);color#fff}
+    .btn-primaryhover{backgroundvar(--primary-dark)}
+    .btn-outline{border-colorvar(--line);background#fff}
+    .btn-outlinehover{border-colorvar(--primary);colorvar(--primary)}
+    .section{padding72px 0}
+    .section-title{font-size34px;line-height1.2;margin0 0 12px}
+    .section-desc{colorvar(--muted);margin0 0 32px}
+    .badge{displayinline-block;background#eaf1ff;colorvar(--primary);font-size12px;padding6px 10px;border-radius999px;font-weight600}
+
+     Header 
+    .header{
+      positionsticky;top0;z-index50;backgroundrgba(255,255,255,.9);
+      backdrop-filter blur(8px);border-bottom1px solid var(--line);
+    }
+    .nav{height68px;displayflex;align-itemscenter;justify-contentspace-between}
+    .logo{font-weight800;font-size20px;color#0b3aa6}
+    .menu{displayflex;gap20px;color#334155;font-size14px}
+    .menu ahover{colorvar(--primary)}
+    .nav-actions{displayflex;gap10px}
+    .hamburger{displaynone;border1px solid var(--line);background#fff;border-radius8px;padding8px 10px;font-size14px}
+    .mobile-menu{
+      displaynone;flex-directioncolumn;gap12px;padding12px 0 16px;border-top1px solid var(--line)
+    }
+    .mobile-menu a{color#334155;font-size14px}
+
+     Hero 
+    .hero{padding72px 0 56px;backgroundlinear-gradient(180deg,#eef4ff 0%,#f7f9ff 100%)}
+    .hero-wrap{displaygrid;grid-template-columns1.1fr .9fr;gap28px;align-itemscenter}
+    .hero h1{font-size44px;line-height1.2;margin14px 0}
+    .hero p{colorvar(--muted);margin0 0 22px}
+    .hero-cta{displayflex;gap12px;flex-wrapwrap}
+    .stats{displaygrid;grid-template-columnsrepeat(3,1fr);gap12px;margin-top22px}
+    .stat{
+      background#fff;border1px solid var(--line);border-radius12px;padding12px 14px;box-shadowvar(--shadow)
+    }
+    .stat b{font-size22px;color#0b3aa6}
+    .hero-card{
+      background#fff;border1px solid var(--line);border-radius20px;box-shadowvar(--shadow);padding18px
+    }
+    .pulse{
+      height10px;backgroundlinear-gradient(90deg,#dbeafe,#60a5fa,#dbeafe);
+      border-radius999px;background-size200% 100%;animationpulse 2.2s infinite linear;margin-bottom14px
+    }
+    @keyframes pulse{to{background-position-200% 0}}
+    .feed{displaygrid;gap10px}
+    .feed-item{
+      padding10px 12px;border1px solid var(--line);border-radius10px;background#fbfdff
+    }
+    .feed-item small{color#64748b}
+    .feed-item .tag{font-size12px;colorvar(--success);font-weight700;margin-left8px}
+
+     Cards 
+    .grid-2{displaygrid;grid-template-columnsrepeat(2,1fr);gap18px}
+    .card{
+      backgroundvar(--card);border1px solid var(--line);border-radiusvar(--radius);
+      padding24px;box-shadowvar(--shadow);transition.2s
+    }
+    .cardhover{transformtranslateY(-2px)}
+    .card h3{margin0 0 12px;font-size22px;line-height1.3}
+    .card ul{margin0 0 18px;padding-left18px;color#334155}
+    .card li{margin8px 0}
+    .card .btn{padding10px 16px}
+
+     Advantages 
+    .adv-grid{displaygrid;grid-template-columnsrepeat(2,1fr);gap18px}
+    .adv-item{background#fff;border1px solid var(--line);border-radius14px;padding20px}
+    .adv-item h4{margin0 0 8px;font-size20px}
+    .adv-item p{margin0;color#334155}
+    .numbers{displayflex;flex-wrapwrap;gap8px;margin-top10px}
+    .pill{font-size12px;background#f1f5ff;color#1e40af;border1px solid #dbeafe;padding6px 10px;border-radius999px}
+
+     Process 
+    .process{displaygrid;grid-template-columnsrepeat(4,1fr);gap14px}
+    .step{
+      background#fff;border1px solid var(--line);border-radius14px;padding18px;positionrelative
+    }
+    .step .num{
+      width30px;height30px;border-radius50%;background#eaf1ff;color#1e40af;font-weight800;
+      displaygrid;place-itemscenter;margin-bottom10px
+    }
+    .step h5{margin0 0 6px;font-size16px}
+    .step p{margin0;color#475569;font-size14px}
+
+     CTA 
+    .cta{
+      backgroundlinear-gradient(135deg,#1e40af,#2563eb);
+      color#fff;border-radius20px;padding30px;border1px solid rgba(255,255,255,.2)
+    }
+    .cta h3{margin0 0 8px;font-size30px}
+    .cta p{margin0 0 16px;opacity.95}
+    .cta .btn-outline{backgroundtransparent;color#fff;border-colorrgba(255,255,255,.55)}
+    .cta .btn-outlinehover{border-color#fff}
+
+    footer{padding28px 0;color#64748b;font-size14px}
+    .footer-wrap{displayflex;justify-contentspace-between;gap10px;flex-wrapwrap;border-top1px solid var(--line);padding-top16px}
+
+     Floating consult 
+    .floating{
+      positionfixed;right18px;bottom18px;z-index60;
+      displayflex;flex-directioncolumn;gap10px
+    }
+
+     Responsive 
+    @media (max-width 980px){
+      .menu,.nav-actions{displaynone}
+      .hamburger{displayinline-flex}
+      .hero-wrap{grid-template-columns1fr}
+      .hero h1{font-size34px}
+      .grid-2,.adv-grid{grid-template-columns1fr}
+      .process{grid-template-columns1fr 1fr}
+      .section{padding58px 0}
+    }
+    @media (max-width 640px){
+      .section-title{font-size28px}
+      .hero h1{font-size30px}
+      .stats{grid-template-columns1fr}
+      .process{grid-template-columns1fr}
+    }
+  style
+head
+body
+  !-- Header --
+  header class=header
+    div class=container
+      div class=nav
+        a href=# class=logo招投标数据APIa
+        nav class=menu
+          a href=#solutions产品方案a
+          a href=#advantages我们的优势a
+          a href=#process服务流程a
+          a href=#contact联系我们a
+        nav
+        div class=nav-actions
+          a class=btn btn-outline href=#contact联系顾问a
+          a class=btn btn-primary href=#contact获取数据方案a
+        div
+        button class=hamburger id=menuBtn菜单 ?button
+      div
+      div class=mobile-menu id=mobileMenu
+        a href=#solutions产品方案a
+        a href=#advantages我们的优势a
+        a href=#process服务流程a
+        a href=#contact联系我们a
+      div
+    div
+  header
+
+  !-- Hero --
+  section class=hero
+    div class=container hero-wrap
+      div
+        span class=badge覆盖90%招投标平台span
+        h1招投标数据API平台br秒级获取全国标讯h1
+        p提供 API  SDK  H5  定制化数据服务，帮助企业快速完成数据接入、销售赋能与智能决策。p
+        div class=hero-cta
+          a href=#contact class=btn btn-primary立即获取数据方案a
+          a href=#solutions class=btn btn-outline免费体验APIa
+        div
+        div class=stats
+          div class=statb3亿+bdiv招投标信息divdiv
+          div class=statb1.2亿+bdiv企业档案divdiv
+          div class=statb30万+bdiv日更信息divdiv
+        div
+      div
+
+      div class=hero-card
+        div class=pulsediv
+        div class=feed
+          div class=feed-item
+            某省政务云平台建设项目招标公告
+            small2分钟前更新smallspan class=tag实时span
+          div
+          div class=feed-item
+            某医疗设备采购项目发布变更通知
+            small7分钟前更新smallspan class=tag变更span
+          div
+          div class=feed-item
+            竞争对手中标记录新增 3 条
+            small11分钟前更新smallspan class=tag预警span
+          div
+        div
+      div
+    div
+  section
+
+  !-- Solutions --
+  section class=section id=solutions
+    div class=container
+      h2 class=section-title多种数据服务方案h2
+      p class=section-desc按需接入，快速落地，覆盖不同业务阶段。p
+
+      div class=grid-2
+        article class=card
+          h3高效API服务｜招标情报秒级触达h3
+          ul
+            li实时获取全国招标公告  变更通知li
+            li竞争对手历史中标数据分析li
+            li甲方单位采购规律监测li
+            li提前8小时预警商机，覆盖90%招投标平台li
+          ul
+          a class=btn btn-primary href=#contact申请API测试a
+        article
+
+        article class=card
+          h3SDK服务｜数据自动集成，降低80%开发成本h3
+          ul
+            li多语言开发包，快速接入li
+            li完善文档 + 示例代码li
+            li自动版本更新li
+            li技术团队24小时服务支持li
+          ul
+          a class=btn btn-primary href=#contact获取SDK文档a
+        article
+
+        article class=card
+          h3H5接入｜无需开发，直接嵌入h3
+          ul
+            li闪电接入，快速上线li
+            li全平台覆盖，一次接入处处通li
+            li标讯内容实时同步，信息零时差li
+            li支付自主可控，闭环无忧li
+          ul
+          a class=btn btn-primary href=#contact查看H5演示a
+        article
+
+        article class=card
+          h3定制化数据服务｜垂直领域深度赋能h3
+          ul
+            li行业专家1V1需求诊断li
+            li数据私有化服务方案li
+            li竞争对手画像与报价策略分析li
+            li1V1数据驾驶舱搭建li
+          ul
+          a class=btn btn-primary href=#contact立即获取数据方案a
+        article
+      div
+    div
+  section
+
+  !-- Advantages --
+  section class=section id=advantages
+    div class=container
+      h2 class=section-title我们的优势h2
+      p class=section-descAI + 数据 + 垂直场景模型，打造招投标智能引擎。p
+
+      div class=adv-grid
+        div class=adv-item
+          h4研发团队实力雄厚h4
+          p创始人领衔、浙大博士团队赋能，基于标讯专项训练AI模型，实现从“关键词匹配”到“全景洞察”的跨越。p
+        div
+
+        div class=adv-item
+          h4数据资源 TOP5h4
+          p整合全国多源数据库，构建覆盖全国、全行业、全链路的招标采购信息网络。p
+          div class=numbers
+            span class=pill3亿+ 招投标信息span
+            span class=pill1.2亿+ 企业档案span
+            span class=pill1亿 附件span
+            span class=pill600万 商标span
+            span class=pill500万+ 供应商span
+            span class=pill日更30万+span
+          div
+        div
+
+        div class=adv-item
+          h4垂直场景模型h4
+          p训练基于招投标与企业数据的小模型，数据分类更清晰、关键信息识别更精准，驱动智能决策与风险洞察。p
+        div
+
+        div class=adv-item
+          h4销售赋能h4
+          p通过自动化、精准推荐和智能分析，解决B2B销售痛点，沉淀客户数字资产，持续提升销售效率。p
+        div
+      div
+    div
+  section
+
+  !-- Process --
+  section class=section id=process
+    div class=container
+      h2 class=section-title服务流程h2
+      p class=section-desc从需求到交付，全流程标准化协作。p
+
+      div class=process
+        div class=step
+          div class=num1div
+          h5提出需求h5
+          p用户提交数据需求与业务目标。p
+        div
+        div class=step
+          div class=num2div
+          h5规则共建h5
+          p与服务工程师沟通，建立用户数据规则。p
+        div
+        div class=step
+          div class=num3div
+          h5样例确认h5
+          p输出样例数据，确认口径与格式。p
+        div
+        div class=step
+          div class=num4div
+          h5正式交付h5
+          p规则筛选后稳定供数，支持邮件和API调用。p
+        div
+      div
+    div
+  section
+
+  !-- CTA --
+  section class=section id=contact
+    div class=container
+      div class=cta
+        h3让每一条标讯，成为增长机会h3
+        p立即获取专属招投标数据方案，1V1 专家协助快速落地。p
+        div class=hero-cta
+          a class=btn btn-primary href=mailtosales@example.com立即获取数据方案a
+          a class=btn btn-outline href=tel400-000-0000联系技术顾问a
+        div
+      div
+    div
+  section
+
+  footer
+    div class=container footer-wrap
+      span? 2026 招投标数据API平台. All rights reserved.span
+      spanICP备案号：京ICP备XXXXXXX号-1span
+    div
+  footer
+
+  !-- Floating --
+  div class=floating
+    a class=btn btn-primary href=#contact获取方案a
+    a class=btn btn-outline href=tel400-000-0000电话咨询a
+  div
+
+  script
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () = {
+      const isOpen = mobileMenu.style.display === 'flex';
+      mobileMenu.style.display = isOpen  'none'  'flex';
+    });
+  script
+body
+html
+```
