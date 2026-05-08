@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="招投标数据 API 产品展示页面，提供 API、SDK、H5 与定制化数据服务，帮助企业高效获取、分析和应用招投标数据。">
+  <title>招投标数据 API｜企业级数据服务平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部导航区：锚点导航 + 移动端菜单 -->
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">B</span>
+        <span>BidData API</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#product">产品</a>
+        <a href="#cases">客户案例</a>
+        <a href="#enablement">赋能服务</a>
+        <a href="#resources">资源中心</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#process">服务流程</a>
+        <a class="btn btn-primary" href="#contact">预约演示</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+      <a href="#product">产品</a>
+      <a href="#cases">客户案例</a>
+      <a href="#enablement">赋能服务</a>
+      <a href="#resources">资源中心</a>
+      <a href="#contact">预约演示</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 首屏核心卖点区 -->
+    <section class="hero section-fade">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">企业级招投标数据 API 产品</span>
+          <h1>秒级接入全域招投标数据，让商业机会更早被看见</h1>
+          <p class="hero-desc">覆盖公告、采购、企业、商机与履约等多维数据，支持 API、SDK、H5 与私有化定制，帮助企业构建投标线索获取、风险识别与销售增长模型。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#contact">获取数据方案</a>
+            <a class="btn btn-ghost btn-large" href="#product">查看服务能力</a>
+          </div>
+          <div class="metric-row" aria-label="核心数据指标">
+            <div class="metric-card">
+              <strong>3亿+</strong>
+              <span>招投标信息沉淀</span>
+            </div>
+            <div class="metric-card">
+              <strong>90%</strong>
+              <span>主流平台覆盖率</span>
+            </div>
+            <div class="metric-card">
+              <strong>80%</strong>
+              <span>接入效率提升</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="实时数据示意面板">
+          <div class="panel-toolbar">
+            <span></span><span></span><span></span>
+            <em>Live API Monitor</em>
+          </div>
+          <div class="data-stream">
+            <article>
+              <div>
+                <b>智慧园区运维采购项目</b>
+                <small>公告类型：招标公告 · 华东</small>
+              </div>
+              <span class="status status-live">实时</span>
+            </article>
+            <article>
+              <div>
+                <b>医疗设备集采中标通知</b>
+                <small>匹配模型：设备供应链 · 置信度 96%</small>
+              </div>
+              <span class="status">推送</span>
+            </article>
+            <article>
+              <div>
+                <b>重点客户新增采购预算</b>
+                <small>商机预警：提前 8 小时触达</small>
+              </div>
+              <span class="status status-warn">预警</span>
+            </article>
+          </div>
+          <div class="api-card">
+            <code>GET /v1/tenders?region=all&amp;industry=medical</code>
+            <div class="progress-bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 多种数据服务方案板块 -->
+    <section class="section section-fade" id="product">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Product Solutions</span>
+          <h2>多种数据服务方案，适配不同业务阶段</h2>
+          <p>从轻量接入到深度定制，围绕数据获取、清洗、建模、推送与调用提供完整能力。</p>
+        </div>
+
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="card-icon">API</div>
+            <h3>高效 API 服务</h3>
+            <p>面向研发团队的标准化接口，支持秒级查询、批量订阅、增量同步与异常重试。</p>
+            <ul>
+              <li>招标公告、中标结果、采购意向多源整合</li>
+              <li>RESTful 接口与 Webhook 主动推送</li>
+              <li>分钟级数据更新与 SLA 监控</li>
+            </ul>
+            <a href="#contact">申请 API 试用 →</a>
+          </article>
+
+          <article class="solution-card">
+            <div class="card-icon">SDK</div>
+            <h3>SDK 服务</h3>
+            <p>提供多语言 SDK、示例代码与调试工具，减少重复封装成本，加速产品落地。</p>
+            <ul>
+              <li>JavaScript、Java、Python 等主流语言支持</li>
+              <li>内置鉴权、分页、限流与错误处理封装</li>
+              <li>完整接入文档与工程师陪跑</li>
+            </ul>
+            <a href="#contact">获取 SDK 文档 →</a>
+          </article>
+
+          <article class="solution-card">
+            <div class="card-icon">H5</div>
+            <h3>H5 接入</h3>
+            <p>适用于门户、CRM、SaaS 后台等场景，通过组件化页面快速嵌入招投标信息流。</p>
+            <ul>
+              <li>低代码配置筛选条件、字段与主题样式</li>
+              <li>支持 PC、移动端与企业微信环境访问</li>
+              <li>用户行为埋点，辅助商机转化分析</li>
+            </ul>
+            <a href="#contact">查看 H5 示例 →</a>
+          </article>
+
+          <article class="solution-card featured">
+            <div class="card-icon">1V1</div>
+            <h3>定制化数据服务</h3>
+            <p>围绕行业字段、专属模型、私有化部署与数据驾驶舱，构建贴合业务的增长方案。</p>
+            <ul>
+              <li>行业词库、区域策略、客户画像定制</li>
+              <li>私有化数据仓库与权限体系设计</li>
+              <li>销售线索评分、竞品监控、风险预警模型</li>
+            </ul>
+            <a href="#contact">定制专属方案 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我们的优势板块 -->
+    <section class="section section-alt section-fade" id="advantages">
+      <div class="container">
+        <div class="section-head narrow">
+          <span class="eyebrow">Core Advantages</span>
+          <h2>我们的优势：数据、算法与服务协同交付</h2>
+          <p>以研发实力为底座，融合多源数据、垂直模型和销售赋能方法论，为企业客户持续创造价值。</p>
+        </div>
+
+        <div class="advantage-grid">
+          <article class="advantage-item">
+            <span class="adv-icon">⚙️</span>
+            <h3>研发团队实力</h3>
+            <p>数据工程、NLP、后端架构与安全合规团队协作，保障大规模采集、清洗、治理与高并发调用稳定运行。</p>
+          </article>
+          <article class="advantage-item">
+            <span class="adv-icon">🌐</span>
+            <h3>数据资源全面</h3>
+            <p>覆盖全国多层级公共资源交易、采购平台与行业站点，沉淀 <strong>3亿+</strong> 招投标信息与企业关联数据。</p>
+          </article>
+          <article class="advantage-item">
+            <span class="adv-icon">🧠</span>
+            <h3>垂直场景模型</h3>
+            <p>基于行业语义、历史项目和客户画像构建匹配模型，实现线索推荐、预算识别、关联方挖掘与风险预警。</p>
+          </article>
+          <article class="advantage-item">
+            <span class="adv-icon">🚀</span>
+            <h3>销售赋能闭环</h3>
+            <p>将数据能力延伸到销售动作，支持线索分层、触达策略、转化看板与复盘分析，提升团队商机利用率。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服务流程板块：步骤条 + 流程图 -->
+    <section class="section section-fade" id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Service Process</span>
+          <h2>从需求提出到数据调用，全流程可视化协同</h2>
+          <p>标准化服务节点搭配专属交付顾问，保证需求、数据、接口和业务效果可确认、可追踪。</p>
+        </div>
+
+        <div class="process-map" role="list" aria-label="服务流程步骤">
+          <button class="process-step is-active" type="button" role="listitem" data-step="0">
+            <span>01</span>
+            <b>需求提出</b>
+            <small>明确行业、区域、字段、更新频率与使用场景</small>
+          </button>
+          <button class="process-step" type="button" role="listitem" data-step="1">
+            <span>02</span>
+            <b>方案共创</b>
+            <small>数据顾问与技术工程师共同设计接入路径</small>
+          </button>
+          <button class="process-step" type="button" role="listitem" data-step="2">
+            <span>03</span>
+            <b>数据验证</b>
+            <small>提供样例数据、字段说明和准确率评估报告</small>
+          </button>
+          <button class="process-step" type="button" role="listitem" data-step="3">
+            <span>04</span>
+            <b>接口联调</b>
+            <small>完成鉴权、限流、回调、日志与监控配置</small>
+          </button>
+          <button class="process-step" type="button" role="listitem" data-step="4">
+            <span>05</span>
+            <b>数据调用</b>
+            <small>进入正式服务，持续迭代模型与业务指标</small>
+          </button>
+        </div>
+
+        <div class="process-detail" id="processDetail" aria-live="polite">
+          <strong>当前节点：需求提出</strong>
+          <p>客户提交目标行业、目标地区、数据字段、系统环境与业务目标，我们将在 1 个工作日内完成需求初筛。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客户案例占位区域 -->
+    <section class="section section-alt section-fade" id="cases">
+      <div class="container placeholder-card">
+        <span class="eyebrow">Customer Cases</span>
+        <h2>客户案例</h2>
+        <p>案例区域预留：后续可展示 SaaS 平台、制造业集团、咨询机构等企业如何通过招投标数据 API 提升线索获取效率与投标成功率。</p>
+      </div>
+    </section>
+
+    <!-- 赋能服务占位区域 -->
+    <section class="section section-fade" id="enablement">
+      <div class="container placeholder-card light">
+        <span class="eyebrow">Enablement</span>
+        <h2>赋能服务</h2>
+        <p>赋能服务区域预留：可扩展数据策略咨询、行业词库建设、销售 SOP 设计、看板培训与运营复盘等内容。</p>
+      </div>
+    </section>
+
+    <!-- 资源中心占位区域 -->
+    <section class="section section-alt section-fade" id="resources">
+      <div class="container placeholder-card">
+        <span class="eyebrow">Resources</span>
+        <h2>资源中心</h2>
+        <p>资源中心区域预留：可放置 API 文档、白皮书、行业报告、更新日志与常见问题，方便客户快速了解产品能力。</p>
+      </div>
+    </section>
+
+    <!-- 页脚前 CTA -->
+    <section class="section cta-section section-fade" id="contact">
+      <div class="container cta-card">
+        <div>
+          <span class="eyebrow">Start Now</span>
+          <h2>让每一条招投标数据转化为可行动的业务机会</h2>
+          <p>留下需求，获取专属数据服务方案与样例数据。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-large" href="mailto:sales@example.com">sales@example.com</a>
+          <a class="btn btn-outline-light btn-large" href="tel:4000000000">400-000-0000</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚区：版权与联系方式 -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BidData API</strong>
+        <p>企业级招投标数据获取、分析与赋能服务。</p>
+      </div>
+      <div>
+        <span>© 2026 BidData API. All rights reserved.</span>
+        <span>商务合作：sales@example.com｜400-000-0000</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
